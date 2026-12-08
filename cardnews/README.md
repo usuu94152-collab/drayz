@@ -40,7 +40,8 @@ node tools/render.mjs 결과.html out --jpg             # 넘침 보고 + out/pr
 | `closing` | 마무리 · 연락처 | 전면 사진 |
 | `clean` | **기본 디자인.** 전면 사진 + 좌상단 로고(STRONGER TOGETHER) + 우상단 제품명·빨간 라인·영문 + 아래 설명 2줄 | 세로 사진이 가장 좋음. 사진 위쪽 오른편과 아래 20%에 글이 올라감 |
 
-`clean` 선택 항목: `kicker`(제목 위 작은 한 줄) · `lead`(제목 위 큰 숫자, 예: 25T) · `size:"large"`(표지용 큰 제목) · `contact:true`(마무리 스토어 버튼) · `subtitle`(영문, 자동 대문자). 제목 속 `DRAYZ`는 자동으로 기울인 굵은 글씨가 됩니다. 라인색은 `theme.line`(기본 #e3141b), 로고 아래 문구는 `brand.tagline`.
+`clean` 선택 항목: `kicker`(제목 위 작은 한 줄) · `lead`(제목 위 큰 숫자, 예: 25T → 가운데 정렬 + 곡선 라인) · `size:"large"`(표지용 큰 제목) · `contact:true`(마무리 스토어 버튼) · `subtitle`(영문. 대문자로 쓰면 자간을 넓힌 스타일, 예: SLANT STATION / 그 외는 그대로, 예: Premium Gym Flooring) · `rule:"swoosh"`(곡선 라인 강제).
+글씨는 레퍼런스처럼 기울인 굵은 Pretendard + 그림자. 제목 속 `DRAYZ`는 자동 강조. 로고는 `logo-drayz-lockup`(DRAYZ + STRONGER TOGETHER 묶음 이미지, Montserrat SemiBold로 레퍼런스 비율에 맞춰 제작)을 씁니다. 라인색은 `theme.line`(기본 #e3141b).
 예시: `examples/clean-slant-floor.data.json`
 
 데이터 구조는 `index.html` 맨 위 주석과 `examples/` 를 참고하세요.

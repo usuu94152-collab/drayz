@@ -103,6 +103,8 @@ def main():
         return encoded[name]
 
     take(data.get('brand', {}).get('logo'))
+    if 'logo-drayz-lockup' in old_assets or data.get('brand', {}).get('lockup'):
+        take(data.get('brand', {}).get('lockup') or 'logo-drayz-lockup')
     for slide in data['slides']:
         if 'photo' in slide:
             slide['photo'] = take(slide['photo'])
