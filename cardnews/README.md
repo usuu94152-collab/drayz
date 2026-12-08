@@ -38,5 +38,9 @@ node tools/render.mjs 결과.html out --jpg             # 넘침 보고 + out/pr
 | `gallery` | 사진 4장 모음 (`items`) | 해상도 낮은 사진도 OK |
 | `location` | 약도 + 정보 박스 2개 | `map`: 이미지 또는 SVG |
 | `closing` | 마무리 · 연락처 | 전면 사진 |
+| `clean` | **기본 디자인.** 전면 사진 + 좌상단 로고(STRONGER TOGETHER) + 우상단 제품명·빨간 라인·영문 + 아래 설명 2줄 | 세로 사진이 가장 좋음. 사진 위쪽 오른편과 아래 20%에 글이 올라감 |
+
+`clean` 선택 항목: `kicker`(제목 위 작은 한 줄) · `lead`(제목 위 큰 숫자, 예: 25T) · `size:"large"`(표지용 큰 제목) · `contact:true`(마무리 스토어 버튼) · `subtitle`(영문, 자동 대문자). 제목 속 `DRAYZ`는 자동으로 기울인 굵은 글씨가 됩니다. 라인색은 `theme.line`(기본 #e3141b), 로고 아래 문구는 `brand.tagline`.
+예시: `examples/clean-slant-floor.data.json`
 
 데이터 구조는 `index.html` 맨 위 주석과 `examples/` 를 참고하세요.

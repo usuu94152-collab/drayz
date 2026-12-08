@@ -34,19 +34,22 @@ await page.locator('#gallery').screenshot({ path: path.join(outdir, 'preview.png
 
 // 넘침 검사: 카드 밖으로 나간 글, 위 글과 아래 사진/칸이 겹치는지, 로고와 본문 간격
 const report = await page.evaluate(() => [...document.querySelectorAll('#gallery .card')].map((card, i) => {
-  const r = card.getBoundingClientRect(); let out = 0;
-  card.querySelectorAll('[data-path],figure,.mini-features,.options-grid,.tags,.features').forEach(el => {
+  const r = card.getBoundingClientRect(); let out = 0; const problems0 = [];
+  card.querySelectorAll('[data-path],figure,.mini-features,.options-grid,.tags,.features,.clean-head,.clean-desc').forEach(el => {
     const q = el.getBoundingClientRect(); out = Math.max(out, q.bottom - r.bottom, r.top - q.top, q.right - r.right, r.left - q.left);
   });
   const copy = card.querySelector('.gallery-copy,.options-copy');
   const below = card.querySelector('.photo-grid,.bottom-photo');
-  const clash = copy && below ? copy.getBoundingClientRect().bottom - below.getBoundingClientRect().top : -1;
+  let clash = copy && below ? copy.getBoundingClientRect().bottom - below.getBoundingClientRect().top : -1;
+  const head = card.querySelector('.clean-head'), desc = card.querySelector('.clean-desc'), brand = card.querySelector('.clean-brand');
+  if (head && desc) clash = Math.max(clash, head.getBoundingClientRect().bottom + 8 - desc.getBoundingClientRect().top);
+  if (head && brand && head.getBoundingClientRect().left < brand.getBoundingClientRect().right + 8 && head.getBoundingClientRect().top < brand.getBoundingClientRect().bottom) problems0.push('제목이 로고와 겹침');
   const top = card.querySelector('.slide-top')?.getBoundingClientRect();
   const first = card.querySelector('.gallery-copy,.options-copy,.bottom-copy,.cover-copy,.closing-copy,.photo-caption,.map')?.getBoundingClientRect();
   const gap = top && first ? first.top - top.bottom : 99;
-  const problems = [];
+  const problems = problems0;
   if (out > 0.5) problems.push(`카드 밖으로 ${out.toFixed(0)}px 넘침`);
-  if (clash > 0) problems.push(`글과 아래 사진이 ${clash.toFixed(0)}px 겹침`);
+  if (clash > 0) problems.push(head ? `위 제목과 아래 설명이 ${clash.toFixed(0)}px 겹침` : `글과 아래 사진이 ${clash.toFixed(0)}px 겹침`);
   if (gap < 4) problems.push('로고/번호와 본문이 너무 붙음');
   const empty = card.querySelectorAll('.scene-photo.empty').length;
   if (empty) problems.push(`빈 사진 ${empty}곳`);

@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "DRAYZ · 사선스테이션 & 25T 바닥 코팅매트 (클린 디자인 샘플)",
+    "fileName": "drayz-clean-sample",
+    "source": { "label": "디자인 샘플", "url": "https://blog.naver.com/gur3034", "date": "2026. 12." }
+  },
+  "theme": { "accent": "#ff663b", "line": "#e3141b" },
+  "brand": {
+    "name": "DRAYZ",
+    "logo": "logo-drayz",
+    "tagline": "STRONGER TOGETHER",
+    "contact": { "type": "store", "text": "smartstore.naver.com/tkfit" }
+  },
+  "slides": [
+    {
+      "type": "clean", "name": "표지", "size": "large",
+      "photo": "angle.jpg", "position": "50% 50%", "alt": "벽면을 따라 늘어선 사선스테이션",
+      "kicker": "납품 · 시공 현장",
+      "title": "DRAYZ\n사선스테이션",
+      "subtitle": "Slant Station",
+      "body": "공간을 넓게 쓰는 사선 구조에\n25T 코팅매트 바닥까지 한 번에."
+    },
+    {
+      "type": "clean", "name": "사선스테이션",
+      "photo": "front.jpg", "position": "50% 50%", "alt": "정면에서 본 사선스테이션 2기",
+      "title": "DRAYZ 사선스테이션",
+      "subtitle": "Slant Station",
+      "body": "주 기둥과 사선 보강대만으로 잡는 흔들림.\n벽 쪽으로 붙여 운동 공간은 더 넓게."
+    },
+    {
+      "type": "clean", "name": "25T 바닥 코팅매트",
+      "photo": "floor.jpg", "position": "50% 50%", "alt": "깔끔하게 맞물려 깔린 25T 코팅매트",
+      "lead": "25T",
+      "title": "바닥 코팅매트",
+      "subtitle": "Gym Flooring",
+      "body": "표면 코팅으로 고무 가루 날림 없이,\n고중량 드랍 충격과 소음은 줄이고."
+    },
+    {
+      "type": "clean", "name": "시공 과정",
+      "photo": "floor-laying.jpg", "position": "50% 50%", "alt": "한 장씩 맞춰 까는 매트 시공 과정",
+      "kicker": "INSTALLATION",
+      "title": "한 장씩 맞추는\n매트 시공",
+      "subtitle": "Precise Fit",
+      "body": "오와 열을 맞춰 틈 없이 까는 시공.\n시간이 지나도 들뜸·틀어짐이 적습니다."
+    },
+    {
+      "type": "clean", "name": "마무리와 문의", "contact": true,
+      "photo": "front-right.jpg", "position": "50% 50%", "alt": "완성된 사선스테이션과 바닥",
+      "title": "공간 설계부터\n설치까지 DRAYZ",
+      "subtitle": "Space & Equipment",
+      "body": "스테이션·바닥 시공·장비 납품, 문의는 편하게."
+    }
+  ]
+}

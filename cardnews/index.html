@@ -23,12 +23,18 @@
   │   options  맞춤 옵션 4칸 + 아래 사진                           │
   │   gallery  사진 4장 모음 (items: photo·title·text)             │
   │   closing  마무리·문의 (전면 사진)                             │
+  │   clean    (기본) 전면 사진 + 좌상단 로고 + 우상단 제품명·빨간 │
+  │            라인·영문 + 아래 짧은 설명 2줄                       │
+  │            선택: kicker(제목 위 한 줄) lead(큰 숫자 25T 등)     │
+  │                  size:"large"(표지) contact:true(마무리 버튼)   │
   │                                                              │
   │ 정보 박스 아이콘(icon): bus subway car parking building pin    │
   │                         phone clock user video                │
   │ 사진 위치(position): "가로% 세로%" 예) "50% 78%"               │
   │ 마무리 연락처: brand.contact {type: instagram|store|phone}     │
-  │ 로고 폭: brand.logoWidth (기본 18)                             │
+  │ 로고 폭: brand.logoWidth (기본 18, clean 22)                   │
+  │ 로고 아래 문구: brand.tagline (기본 STRONGER TOGETHER)         │
+  │ clean 라인색: theme.line (기본 #e3141b)                        │
   └──────────────────────────────────────────────────────────────┘
 -->
 <script type="application/json" id="cardnews-data">
@@ -141,7 +147,7 @@
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <style>
   :root {
-    --accent:#ff663b;
+    --accent:#ff663b; --line-red:#e3141b;
     --text-strong:#24272b; --text-body:#5f6772; --text-sub:#8a929c; --line:#e3e7ec;
     --on-dark-body:#d3d7da; --on-dark-sub:#a7afb6;
     --canvas:#f5f6f9;
@@ -265,6 +271,30 @@
   .feature-icon svg { width:3.8cqw; height:3.8cqw; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .feature strong { display:block; font-size:2.7cqw; line-height:1.45; font-weight:600; }
   .feature small { display:block; font-size:2.2cqw; line-height:1.45; margin-top:.4cqw; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  /* 클린 (전면 사진 · 좌상단 로고 · 우상단 제품명 + 빨간 라인 · 아래 짧은 설명) */
+  .t-clean:after { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(120% 55% at 100% 0%,#0000008c 0%,#0000 62%),linear-gradient(180deg,#00000059 0%,#0000 24%,#0000 56%,#000000b8 100%); }
+  .t-clean.big-copy:after { background:radial-gradient(130% 60% at 100% 0%,#00000099 0%,#0000 64%),linear-gradient(180deg,#00000066 0%,#0000 28%,#0000 46%,#000000cc 100%); }
+  .clean-brand { position:absolute; left:5.2cqw; top:5.2cqw; z-index:2; color:white; filter:drop-shadow(0 .2cqw .9cqw #0007); }
+  .clean-brand img { display:block; height:auto; }
+  .clean-tagline { display:block; margin-top:1cqw; font-size:1.32cqw; font-weight:500; letter-spacing:.38em; white-space:nowrap; }
+  .clean-head { position:absolute; right:5.2cqw; top:5.2cqw; z-index:2; max-width:62cqw; display:flex; flex-direction:column; align-items:flex-end; text-align:right; color:white; text-shadow:0 .25cqw 1.4cqw #0008; }
+  .clean-kicker { font-size:2cqw; font-weight:700; letter-spacing:.06em; margin:0 0 1.6cqw; opacity:.92; }
+  .clean-lead { font-size:11cqw; line-height:.95; font-weight:900; font-style:italic; letter-spacing:-.03em; margin:0 0 .6cqw; }
+  .clean-title { font-size:6.2cqw; line-height:1.18; font-weight:800; letter-spacing:-.045em; margin:0; word-break:keep-all; }
+  .clean-title em { font-style:italic; font-weight:900; letter-spacing:-.02em; }
+  .big-copy .clean-title { font-size:7.4cqw; }
+  .clean-rule { position:relative; width:34cqw; height:.55cqw; margin:2.1cqw 0 1.7cqw; background:linear-gradient(90deg,#0000,var(--line-red) 45%); box-shadow:0 .2cqw .8cqw #0005; }
+  .clean-rule:after { content:''; position:absolute; right:-.4cqw; top:-.85cqw; width:.5cqw; height:2.25cqw; background:var(--line-red); transform:skewX(-24deg); }
+  .clean-sub { font-size:2.75cqw; font-weight:600; font-style:italic; letter-spacing:.34em; text-transform:uppercase; margin:0; margin-right:-.34em; white-space:nowrap; }
+  .clean-desc { position:absolute; left:5.2cqw; right:5.2cqw; bottom:5.2cqw; z-index:2; display:flex; align-items:flex-end; gap:4cqw; color:white; text-shadow:0 .2cqw 1.2cqw #0009; }
+  .clean-desc-text { flex:1; min-width:0; }
+  .clean-desc-text:before { content:''; display:block; width:5cqw; height:.5cqw; margin-bottom:2cqw; background:var(--line-red); }
+  .clean-body { font-size:3.1cqw; line-height:1.6; font-weight:500; margin:0; word-break:keep-all; }
+  .clean-desc .instagram-card { display:inline-flex; margin-top:3cqw; padding:1.9cqw 3cqw; font-size:2.9cqw; text-shadow:none; background:var(--line-red); }
+  .clean-desc .instagram-icon { width:3.9cqw; height:3.9cqw; }
+  .clean-count { flex-shrink:0; font-size:1.9cqw; font-weight:600; letter-spacing:.08em; opacity:.8; }
 
   /* ---------- 편집 모드 ---------- */
   body.editing [data-path] { outline:1px dashed #ff663b80; outline-offset:2px; border-radius:2px; cursor:text; }
@@ -473,6 +503,28 @@ const LAYOUTS = {
       <figcaption>${field('strong', '', `${p}.items.${k}.title`, item.title)}${field('span', '', `${p}.items.${k}.text`, item.text)}</figcaption></figure>`).join('')}
     </div>` }),
 
+  // 클린: 제목 속 브랜드명(DRAYZ)은 기울인 굵은 글씨로. contact:true 면 아래에 스토어 버튼
+  clean: (s, i, p, n) => {
+    const logo = assets[data.brand.logo] ? `<img src="${assets[data.brand.logo]}" alt="${esc(data.brand.name)}" style="width:${Number(data.brand.logoWidth) || 22}cqw">` : '';
+    const brandName = esc(data.brand.name || 'DRAYZ');
+    const title = `<h2 class="clean-title" data-path="${p}.title">${lines(s.title).split(brandName).join(`<em>${brandName}</em>`)}</h2>`;
+    const tagline = data.brand.tagline ?? 'STRONGER TOGETHER';
+    return { cls:`dark${s.size === 'large' ? ' big-copy' : ''}`, html:`
+    <div class="photo-bg">${photo(p, s)}</div>
+    <header class="clean-brand">${logo}${tagline ? field('span', 'clean-tagline', 'brand.tagline', tagline) : ''}</header>
+    <div class="clean-head">
+      ${s.kicker ? field('p', 'clean-kicker', `${p}.kicker`, s.kicker) : ''}
+      ${s.lead ? field('p', 'clean-lead', `${p}.lead`, s.lead) : ''}
+      ${title}
+      <span class="clean-rule" aria-hidden="true"></span>
+      ${s.subtitle ? field('p', 'clean-sub', `${p}.subtitle`, s.subtitle) : ''}
+    </div>
+    <div class="clean-desc">
+      <div class="clean-desc-text">${field('p', 'clean-body', `${p}.body`, s.body)}${s.contact ? contactCard() : ''}</div>
+      <span class="clean-count">${pad(i + 1)} / ${pad(n)}</span>
+    </div>` };
+  },
+
   closing: (s, i, p, n) => ({ cls:'dark', html:`
     <div class="photo-bg">${photo(p, s)}</div>${slideTop(i, n)}
     <div class="closing-copy">
@@ -489,6 +541,7 @@ function render() {
   document.title = data.meta.title;
   document.getElementById('toolbar-title').textContent = `${data.meta.title} · ${total}장`;
   document.documentElement.style.setProperty('--accent', data.theme.accent);
+  if (data.theme.line) document.documentElement.style.setProperty('--line-red', data.theme.line);
   document.getElementById('accent-color').value = data.theme.accent;
   document.getElementById('slide-nav').innerHTML = data.slides.map((s, i) => `<a href="#slide-${i + 1}">${pad(i + 1)} ${esc(s.name)}</a>`).join('');
   document.getElementById('gallery').innerHTML = data.slides.map((s, i) => {
