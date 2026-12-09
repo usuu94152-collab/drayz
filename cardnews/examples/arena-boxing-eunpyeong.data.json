@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "DRAYZ · 은평 아레나복싱 하이록스 잔디·슬레드·원판·정리대",
+    "fileName": "drayz-arena-boxing-eunpyeong",
+    "source": {
+      "label": "DRAYZ 블로그",
+      "url": "https://blog.naver.com/gur3034",
+      "date": "2026. 12."
+    }
+  },
+  "theme": {
+    "accent": "#ff663b",
+    "line": "#e3141b"
+  },
+  "brand": {
+    "name": "DRAYZ",
+    "logo": "logo-drayz",
+    "tagline": "STRONGER TOGETHER",
+    "contact": {
+      "type": "store",
+      "text": "smartstore.naver.com/tkfit"
+    },
+    "lockup": "logo-drayz-lockup"
+  },
+  "slides": [
+    {
+      "type": "clean",
+      "name": "표지",
+      "size": "large",
+      "photo": "cover.jpg",
+      "position": "50% 50%",
+      "alt": "슬레드와 배틀로프가 놓인 아레나복싱 인조잔디 트랙",
+      "kicker": "서울 은평 · 시공 현장",
+      "title": "DRAYZ\n하이록스 존",
+      "subtitle": "HYROX ZONE",
+      "body": "잔디 시공에 슬레드·로프·원판·정리대까지\n200평 복싱장에 한 번에 준비했습니다."
+    },
+    {
+      "type": "clean",
+      "name": "커스텀 인조잔디",
+      "photo": "turf.jpg",
+      "position": "40% 50%",
+      "alt": "0M부터 10M까지 거리 마킹이 들어간 인조잔디",
+      "lead": "10M",
+      "title": "커스텀 인조잔디",
+      "subtitle": "CUSTOM TURF",
+      "body": "1미터 간격 거리 마킹에 체육관 레터링.\n하이록스 종목을 정확한 거리로."
+    },
+    {
+      "type": "clean",
+      "name": "슬레드와 범퍼 원판",
+      "photo": "sled.jpg",
+      "position": "50% 50%",
+      "alt": "DRAYZ 55LB 범퍼 원판을 올린 슬레드",
+      "title": "슬레드 &\nDRAYZ 원판",
+      "subtitle": "SLED & PLATES",
+      "body": "푸시 포스트 슬레드에 55LB 범퍼 원판.\n로프를 걸면 슬레드 풀까지 바로."
+    },
+    {
+      "type": "clean",
+      "name": "정리대",
+      "photo": "rack.jpg",
+      "position": "50% 50%",
+      "alt": "벽면에 설치한 DRAYZ 정리대",
+      "title": "DRAYZ 정리대",
+      "subtitle": "STORAGE RACK",
+      "body": "로프·밴드는 봉에, 소도구는 선반에.\n넓은 공간도 깔끔한 동선."
+    },
+    {
+      "type": "clean",
+      "name": "마무리와 문의",
+      "contact": true,
+      "photo": "wide.jpg",
+      "position": "50% 50%",
+      "alt": "완성된 하이록스 트레이닝 존 전경",
+      "title": "공간 완성,\nDRAYZ와 함께",
+      "subtitle": "SPACE & EQUIPMENT",
+      "body": "한계를 넘어서는 힘, DRAYZ\n잔디 시공·장비 납품, 문의는 편하게."
+    }
+  ]
+}
